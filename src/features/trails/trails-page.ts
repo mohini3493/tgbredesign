@@ -1,0 +1,481 @@
+/**
+ * Demo content for the /trails page, shaped like API data so the explorer can later
+ * come from the routes service (filtered and paginated server side).
+ */
+
+const unsplash = (id: string, w = 900) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+
+export type RideType = "mountains" | "highways" | "coastal" | "city" | "offbeat";
+export type TrailDifficulty = "easy" | "moderate" | "challenging" | "expert";
+export type Amenity = "fuel" | "food" | "stay" | "mechanic" | "scenic" | "poi";
+/** [longitude, latitude] */
+export type LonLat = readonly [number, number];
+
+export type Trail = {
+  id: string;
+  name: string;
+  /** Pill on the card image */
+  tag: string;
+  type: RideType;
+  difficulty: TrailDifficulty;
+  distanceKm: number;
+  from: string;
+  to: string;
+  /** "Himachal → Ladakh" style region line */
+  region: string;
+  states: string[];
+  description: string;
+  views: number;
+  rating: number;
+  reviews: number;
+  image: string;
+  start: LonLat;
+  end: LonLat;
+  amenities: Amenity[];
+  /** Days since it was added, for "Newly Added" and the Newest sort */
+  addedDaysAgo: number;
+  editorsPick?: boolean;
+};
+
+export const rideTypes: { id: RideType | "all"; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "mountains", label: "Mountains" },
+  { id: "highways", label: "Highways" },
+  { id: "coastal", label: "Coastal" },
+  { id: "city", label: "City Escapes" },
+  { id: "offbeat", label: "Offbeat" },
+];
+
+export const difficulties: { id: TrailDifficulty; label: string }[] = [
+  { id: "easy", label: "Easy" },
+  { id: "moderate", label: "Moderate" },
+  { id: "challenging", label: "Challenging" },
+  { id: "expert", label: "Expert" },
+];
+
+export const amenities: { id: Amenity; label: string }[] = [
+  { id: "fuel", label: "Fuel" },
+  { id: "food", label: "Food" },
+  { id: "stay", label: "Stay" },
+  { id: "mechanic", label: "Mechanic" },
+  { id: "scenic", label: "Scenic View" },
+  { id: "poi", label: "POI (Points of Interest)" },
+];
+
+export const MAX_DISTANCE = 1000;
+
+const all: Amenity[] = ["fuel", "food", "stay", "mechanic", "scenic", "poi"];
+
+export const trails: Trail[] = [
+  {
+    id: "t1",
+    name: "Manali to Leh",
+    tag: "Popular",
+    type: "mountains",
+    difficulty: "challenging",
+    distanceKm: 479,
+    from: "Manali",
+    to: "Leh",
+    region: "Himachal → Ladakh",
+    states: ["Himachal Pradesh", "Ladakh"],
+    description: "High mountain passes, dramatic landscapes and unforgettable views.",
+    views: 12400,
+    rating: 4.8,
+    reviews: 320,
+    image: unsplash("1670644654521-6fbfffeaba87"),
+    start: [77.19, 32.24],
+    end: [77.58, 34.15],
+    amenities: all,
+    addedDaysAgo: 240,
+    editorsPick: true,
+  },
+  {
+    id: "t2",
+    name: "Mysuru to Coorg",
+    tag: "Scenic",
+    type: "mountains",
+    difficulty: "easy",
+    distanceKm: 118,
+    from: "Mysuru",
+    to: "Coorg",
+    region: "Karnataka",
+    states: ["Karnataka"],
+    description: "Lush forests, sweeping curves and coffee country.",
+    views: 8700,
+    rating: 4.6,
+    reviews: 210,
+    image: unsplash("1560357647-62a43d9897bb"),
+    start: [76.64, 12.3],
+    end: [75.8, 12.42],
+    amenities: ["fuel", "food", "stay", "scenic"],
+    addedDaysAgo: 120,
+  },
+  {
+    id: "t3",
+    name: "Mumbai to Goa",
+    tag: "Coastal",
+    type: "coastal",
+    difficulty: "moderate",
+    distanceKm: 590,
+    from: "Mumbai",
+    to: "Goa",
+    region: "Maharashtra → Goa",
+    states: ["Maharashtra", "Goa"],
+    description: "A classic coastal run with beaches, coastal towns and great food.",
+    views: 15200,
+    rating: 4.7,
+    reviews: 410,
+    image: unsplash("1687181493462-0ca5d5627285"),
+    start: [72.88, 19.08],
+    end: [73.83, 15.49],
+    amenities: all,
+    addedDaysAgo: 300,
+    editorsPick: true,
+  },
+  {
+    id: "t4",
+    name: "Tawang Route",
+    tag: "Offbeat",
+    type: "offbeat",
+    difficulty: "challenging",
+    distanceKm: 520,
+    from: "Tezpur",
+    to: "Tawang",
+    region: "Assam → Arunachal Pradesh",
+    states: ["Assam", "Arunachal Pradesh"],
+    description: "Remote roads, monasteries and raw natural beauty.",
+    views: 6100,
+    rating: 4.5,
+    reviews: 180,
+    image: unsplash("1653844573020-71f77a0ccb8c"),
+    start: [92.8, 26.63],
+    end: [91.87, 27.59],
+    amenities: ["fuel", "stay", "scenic", "poi"],
+    addedDaysAgo: 90,
+  },
+  {
+    id: "t5",
+    name: "Delhi to Spiti",
+    tag: "Highway",
+    type: "highways",
+    difficulty: "challenging",
+    distanceKm: 730,
+    from: "Delhi",
+    to: "Kaza",
+    region: "Delhi → Himachal Pradesh",
+    states: ["Delhi", "Himachal Pradesh"],
+    description: "Diverse terrain, high passes and surreal landscapes.",
+    views: 10800,
+    rating: 4.7,
+    reviews: 296,
+    image: unsplash("1618805714320-f8825019c1be"),
+    start: [77.2, 28.6],
+    end: [78.03, 32.25],
+    amenities: all,
+    addedDaysAgo: 200,
+  },
+  {
+    id: "t6",
+    name: "Pune to Mahabaleshwar",
+    tag: "City Escape",
+    type: "city",
+    difficulty: "easy",
+    distanceKm: 120,
+    from: "Pune",
+    to: "Mahabaleshwar",
+    region: "Maharashtra",
+    states: ["Maharashtra"],
+    description: "A perfect weekend ride with twisties and viewpoints.",
+    views: 9400,
+    rating: 4.6,
+    reviews: 230,
+    image: "/images/hero/slide-3.webp",
+    start: [73.86, 18.52],
+    end: [73.66, 17.92],
+    amenities: ["fuel", "food", "stay", "mechanic", "scenic"],
+    addedDaysAgo: 150,
+  },
+  {
+    id: "t7",
+    name: "Rann of Kutch Loop",
+    tag: "New",
+    type: "offbeat",
+    difficulty: "moderate",
+    distanceKm: 360,
+    from: "Bhuj",
+    to: "Dhordo",
+    region: "Gujarat",
+    states: ["Gujarat"],
+    description: "Unique landscapes, salt flats and cultural stops.",
+    views: 4200,
+    rating: 4.4,
+    reviews: 120,
+    image: unsplash("1536295243470-d7cba4efab7b"),
+    start: [69.67, 23.25],
+    end: [69.86, 23.83],
+    amenities: ["fuel", "food", "stay", "poi"],
+    addedDaysAgo: 6,
+  },
+  {
+    id: "t8",
+    name: "Kolli Hills",
+    tag: "Popular",
+    type: "mountains",
+    difficulty: "moderate",
+    distanceKm: 213,
+    from: "Salem",
+    to: "Kolli Hills",
+    region: "Tamil Nadu",
+    states: ["Tamil Nadu"],
+    description: "Iconic 70 hairpin bends and lush greenery.",
+    views: 11600,
+    rating: 4.8,
+    reviews: 350,
+    image: unsplash("1776834831114-77b5616f09cb"),
+    start: [78.12, 11.66],
+    end: [78.34, 11.25],
+    amenities: ["fuel", "food", "scenic"],
+    addedDaysAgo: 75,
+  },
+  {
+    id: "t9",
+    name: "Nagarhole Loop",
+    tag: "Wildlife",
+    type: "offbeat",
+    difficulty: "easy",
+    distanceKm: 180,
+    from: "Mysuru",
+    to: "Nagarhole",
+    region: "Karnataka",
+    states: ["Karnataka"],
+    description: "Ride through forests, rivers and wildlife zones.",
+    views: 7300,
+    rating: 4.6,
+    reviews: 190,
+    image: unsplash("1572782252655-9c8771392601"),
+    start: [76.64, 12.3],
+    end: [76.1, 12.0],
+    amenities: ["fuel", "food", "stay", "scenic"],
+    addedDaysAgo: 45,
+  },
+  {
+    id: "t10",
+    name: "Bengaluru to Nandi Hills",
+    tag: "Popular",
+    type: "city",
+    difficulty: "easy",
+    distanceKm: 60,
+    from: "Bengaluru",
+    to: "Nandi Hills",
+    region: "Karnataka",
+    states: ["Karnataka"],
+    description: "The classic sunrise breakfast run above the clouds.",
+    views: 18900,
+    rating: 4.5,
+    reviews: 520,
+    image: unsplash("1758090524309-199d4588e225"),
+    start: [77.59, 12.97],
+    end: [77.68, 13.37],
+    amenities: ["fuel", "food", "mechanic", "scenic"],
+    addedDaysAgo: 400,
+  },
+  {
+    id: "t11",
+    name: "Chennai to Pondicherry",
+    tag: "Coastal",
+    type: "coastal",
+    difficulty: "easy",
+    distanceKm: 150,
+    from: "Chennai",
+    to: "Puducherry",
+    region: "Tamil Nadu → Puducherry",
+    states: ["Tamil Nadu", "Puducherry"],
+    description: "The East Coast Road: sea breeze, temples and French quarters.",
+    views: 9900,
+    rating: 4.6,
+    reviews: 260,
+    image: "/images/hero/slide-2.webp",
+    start: [80.27, 13.08],
+    end: [79.81, 11.94],
+    amenities: all,
+    addedDaysAgo: 180,
+  },
+  {
+    id: "t12",
+    name: "Shillong to Cherrapunji",
+    tag: "New",
+    type: "mountains",
+    difficulty: "moderate",
+    distanceKm: 55,
+    from: "Shillong",
+    to: "Sohra",
+    region: "Meghalaya",
+    states: ["Meghalaya"],
+    description: "Misty plateaus, living root bridges and waterfalls.",
+    views: 3100,
+    rating: 4.7,
+    reviews: 85,
+    image: unsplash("1700891591563-5327de496cfd"),
+    start: [91.89, 25.58],
+    end: [91.72, 25.27],
+    amenities: ["fuel", "food", "stay", "scenic"],
+    addedDaysAgo: 3,
+  },
+  {
+    id: "t13",
+    name: "Jaipur to Jaisalmer",
+    tag: "Highway",
+    type: "highways",
+    difficulty: "moderate",
+    distanceKm: 560,
+    from: "Jaipur",
+    to: "Jaisalmer",
+    region: "Rajasthan",
+    states: ["Rajasthan"],
+    description: "Long desert straights, forts and golden sand dunes.",
+    views: 8200,
+    rating: 4.5,
+    reviews: 175,
+    image: unsplash("1762696782497-2b39df0f4523"),
+    start: [75.8, 26.9],
+    end: [70.92, 26.92],
+    amenities: ["fuel", "food", "stay", "mechanic", "poi"],
+    addedDaysAgo: 220,
+  },
+  {
+    id: "t14",
+    name: "Kochi to Munnar",
+    tag: "Scenic",
+    type: "mountains",
+    difficulty: "easy",
+    distanceKm: 130,
+    from: "Kochi",
+    to: "Munnar",
+    region: "Kerala",
+    states: ["Kerala"],
+    description: "Tea gardens, waterfalls and cool hill air.",
+    views: 10200,
+    rating: 4.7,
+    reviews: 305,
+    image: "/images/hero/slide-5.webp",
+    start: [76.27, 9.93],
+    end: [77.06, 10.09],
+    amenities: all,
+    addedDaysAgo: 130,
+  },
+  {
+    id: "t15",
+    name: "Valparai 40 Hairpins",
+    tag: "Editor's Pick",
+    type: "mountains",
+    difficulty: "challenging",
+    distanceKm: 105,
+    from: "Pollachi",
+    to: "Valparai",
+    region: "Tamil Nadu",
+    states: ["Tamil Nadu"],
+    description: "Forty numbered hairpins through rainforest and tea estates.",
+    views: 5600,
+    rating: 4.8,
+    reviews: 140,
+    image: unsplash("1701599346665-88d37f67fed0"),
+    start: [76.96, 10.66],
+    end: [76.95, 10.33],
+    amenities: ["fuel", "food", "scenic"],
+    addedDaysAgo: 60,
+    editorsPick: true,
+  },
+  {
+    id: "t16",
+    name: "Udupi to Gokarna",
+    tag: "Coastal",
+    type: "coastal",
+    difficulty: "easy",
+    distanceKm: 180,
+    from: "Udupi",
+    to: "Gokarna",
+    region: "Karnataka",
+    states: ["Karnataka"],
+    description: "Quiet beaches, river crossings and Konkan sunsets.",
+    views: 4800,
+    rating: 4.5,
+    reviews: 110,
+    image: "/images/hero/slide-4.webp",
+    start: [74.75, 13.34],
+    end: [74.32, 14.55],
+    amenities: ["fuel", "food", "stay", "scenic"],
+    addedDaysAgo: 12,
+  },
+  {
+    id: "t17",
+    name: "Zanskar Valley",
+    tag: "New",
+    type: "offbeat",
+    difficulty: "expert",
+    distanceKm: 240,
+    from: "Kargil",
+    to: "Padum",
+    region: "Ladakh",
+    states: ["Ladakh"],
+    description: "Broken roads, river crossings and total isolation.",
+    views: 2900,
+    rating: 4.9,
+    reviews: 64,
+    image: unsplash("1658985416866-d059ee62dafd"),
+    start: [76.13, 34.56],
+    end: [76.88, 33.47],
+    amenities: ["fuel", "stay", "scenic"],
+    addedDaysAgo: 9,
+    editorsPick: true,
+  },
+  {
+    id: "t18",
+    name: "Rishikesh to Chopta",
+    tag: "Scenic",
+    type: "mountains",
+    difficulty: "moderate",
+    distanceKm: 210,
+    from: "Rishikesh",
+    to: "Chopta",
+    region: "Uttarakhand",
+    states: ["Uttarakhand"],
+    description: "River valleys, deodar forests and Himalayan meadows.",
+    views: 7800,
+    rating: 4.7,
+    reviews: 198,
+    image: "/images/hero/slide-6.webp",
+    start: [78.29, 30.09],
+    end: [79.21, 30.48],
+    amenities: ["fuel", "food", "stay", "scenic", "poi"],
+    addedDaysAgo: 30,
+  },
+];
+
+/** Trails in the featured slider, with their slider tagline. */
+export const featuredTrails: { id: string; tagline: string }[] = [
+  { id: "t1", tagline: "A bucket-list ride through the Himalayas." },
+  { id: "t3", tagline: "Beaches, ghats and the best seafood on the coast." },
+  { id: "t4", tagline: "Into the land of the dawn-lit mountains." },
+  { id: "t8", tagline: "Seventy hairpins and not one straight line." },
+];
+
+/** "Nearby You" demo: trails starting within this distance of Bengaluru, until location is wired in. */
+export const NEARBY_ORIGIN: LonLat = [77.59, 12.97];
+export const NEARBY_RADIUS_KM = 350;
+
+export const trailsImages = {
+  hero: "/images/hero/slide-5.webp",
+  tips: unsplash("1558980664-3a031cf67ea8", 700),
+};
+
+/** Project lon/lat into the shared 0–300 India map space used by `INDIA`. */
+export const project = ([lon, lat]: LonLat) => [(lon - 68) * 10, (37.5 - lat) * 10] as const;
+
+export function kmBetween([lon1, lat1]: LonLat, [lon2, lat2]: LonLat) {
+  const r = Math.PI / 180;
+  const a =
+    Math.sin(((lat2 - lat1) * r) / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}

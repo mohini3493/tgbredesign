@@ -1,8 +1,32 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/shared/ComingSoon";
+import { eventCategories, showcaseEvents } from "@/features/events/events-page";
+import { EventsShowcase } from "@/features/events/components/page/EventsShowcase";
+import {
+  EventsGearBanner,
+  EventsHero,
+  EventsHighlights,
+  EventsMoments,
+  EventsOrganize,
+} from "@/features/events/components/page/EventsSections";
+import { statsService } from "@/features/stats/services";
 
-export const metadata: Metadata = { title: "Events", description: "Festivals, track days, expeditions and meetups." };
+export const metadata: Metadata = {
+  title: "Events",
+  description:
+    "Explore motorcycle events, meet fellow riders, join club rides, attend festivals and be part of unforgettable experiences.",
+};
 
-export default function EventsPage() {
-  return <ComingSoon title="Events" description="Festivals, track days, expeditions and meetups." />;
+/** Events page. Event detail pages aren't built yet, so event links open the app download popup. */
+export default async function EventsPage() {
+  const stats = await statsService.getHomeStats();
+  return (
+    <>
+      <EventsHero />
+      <EventsShowcase categories={eventCategories} events={showcaseEvents} />
+      <EventsGearBanner />
+      <EventsHighlights stats={stats} />
+      <EventsMoments />
+      <EventsOrganize stats={stats} />
+    </>
+  );
 }
