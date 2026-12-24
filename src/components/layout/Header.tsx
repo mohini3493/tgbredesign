@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
-import { Bell, Download, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Bell, ChevronDown, Download, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { features } from "@/config/features";
-import { mainNav, siteConfig } from "@/config/site";
+import { isNavGroup, mainNav, siteConfig, type NavGroup } from "@/config/site";
 import { AppPromptZone } from "@/features/home/components/AppPrompt";
 import { cartCount, useCart } from "@/features/shop/store/cart";
 import { buttonVariants, ButtonLink } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import { Logo } from "./Logo";
  * @param overlay  Transparent header that floats over a full-bleed hero (homepage).
  *                 Turns solid white once the page is scrolled or the menu opens.
  *
- * Pages aren't built yet, so nav, search and notification links open the app download popup.
+ * Nav links point at built pages and navigate normally. On the home page versions, notifications open the app download popup.
  */
 export function Header({ overlay = false }: { overlay?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -54,20 +54,18 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       <Container className="flex h-[88px] items-center gap-6">
         <Logo priority />
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
-          <AppPromptZone className="contents">
-            {/* usePathname is request data: stream the active state, prerender plain links */}
-            <Suspense fallback={<NavLinks variant="desktop" />}>
-              <ActiveNavLinks variant="desktop" />
-            </Suspense>
-          </AppPromptZone>
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 xl:flex">
+          {/* usePathname is request data: stream the active state, prerender plain links */}
+          <Suspense fallback={<NavLinks variant="desktop" />}>
+            <ActiveNavLinks variant="desktop" />
+          </Suspense>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+        <div className="ml-auto flex items-center gap-1 xl:ml-0">
+          <Link href="/search" aria-label="Search" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconTone(transparent))}>
+            <Search className="!size-5" />
+          </Link>
           <AppPromptZone className="contents">
-            <Link href="/search" aria-label="Search" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconTone(transparent))}>
-              <Search className="!size-5" />
-            </Link>
             <Link
               href="/notifications"
               aria-label="Notifications (new)"
@@ -101,7 +99,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconTone(transparent), "lg:hidden")}
+            className={cn(buttonVariants({ variant: "ghost", size: "icon" }), iconTone(transparent), "xl:hidden")}
           >
             {open ? <X className="!size-6" /> : <Menu className="!size-6" />}
           </button>
@@ -112,16 +110,13 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-[88px] bottom-0 z-40 overflow-y-auto border-t border-border bg-white lg:hidden"
+        className="fixed inset-x-0 top-[88px] bottom-0 z-40 overflow-y-auto border-t border-border bg-white xl:hidden"
       >
         <Container className="py-4">
-          {/* Close the menu in the capture phase, before the zone swallows the click */}
           <nav aria-label="Mobile" className="flex flex-col" onClickCapture={() => setOpen(false)}>
-            <AppPromptZone className="contents">
-              <Suspense fallback={<NavLinks variant="mobile" />}>
-                <ActiveNavLinks variant="mobile" />
-              </Suspense>
-            </AppPromptZone>
+            <Suspense fallback={<NavLinks variant="mobile" />}>
+              <ActiveNavLinks variant="mobile" />
+            </Suspense>
           </nav>
           <ButtonLink
             href={siteConfig.appLinks.smart}
@@ -154,37 +149,134 @@ function CartButton() {
   );
 }
 
-type NavLinksProps = { variant: "desktop" | "mobile"; pathname?: string; onNavigate?: () => void };
+type NavLinksProps = { variant: "desktop" | "mobile"; pathname?: string };
 
 function ActiveNavLinks(props: Omit<NavLinksProps, "pathname">) {
   const pathname = usePathname();
   return <NavLinks {...props} pathname={pathname} />;
 }
 
-function NavLinks({ variant, pathname, onNavigate }: NavLinksProps) {
-  const isActive = (href: string) => !!pathname && pathname.startsWith(href);
+const isActive = (href: string, pathname?: string) =>
+  !!pathname && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+
+const desktopLinkClass =
+  "relative rounded-lg px-3 py-2 text-[15px] font-bold transition-colors hover:text-primary group-data-[transparent]/header:[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]";
+const toneClass = (active: boolean) =>
+  active ? "text-secondary" : "text-ink group-data-[transparent]/header:text-white group-data-[transparent]/header:hover:text-primary";
+
+function ActiveUnderline() {
+  return <span className="absolute inset-x-3 -bottom-[26px] h-0.5 rounded-full bg-secondary" />;
+}
+
+function NavLinks({ variant, pathname }: NavLinksProps) {
   return mainNav.map((item) => {
-    const active = isActive(item.href);
+    if (isNavGroup(item)) {
+      return variant === "desktop" ? (
+        <NavDropdown key={item.label} group={item} pathname={pathname} />
+      ) : (
+        <MobileNavGroup key={item.label} group={item} pathname={pathname} />
+      );
+    }
+    const active = isActive(item.href, pathname);
     return (
       <Link
         key={item.href}
         href={item.href}
-        onClick={onNavigate}
         aria-current={active ? "page" : undefined}
         className={cn(
-          variant === "desktop"
-            ? "relative rounded-lg px-3 py-2 text-[15px] font-bold transition-colors hover:text-primary group-data-[transparent]/header:[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]"
-            : "border-b border-border py-4 font-display text-2xl font-bold uppercase",
-          active ? "text-secondary" : "text-ink group-data-[transparent]/header:text-white group-data-[transparent]/header:hover:text-primary",
+          variant === "desktop" ? desktopLinkClass : "border-b border-border py-4 font-display text-2xl font-bold uppercase",
+          toneClass(active),
         )}
       >
         {item.label}
-        {variant === "desktop" && active && (
-          <span className="absolute inset-x-3 -bottom-[26px] h-0.5 rounded-full bg-secondary" />
-        )}
+        {variant === "desktop" && active && <ActiveUnderline />}
       </Link>
     );
   });
+}
+
+/** Desktop dropdown: opens on hover or click, closes on outside click, Escape or navigation. */
+function NavDropdown({ group, pathname }: { group: NavGroup; pathname?: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = group.items.some((i) => isActive(i.href, pathname));
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((v) => !v)}
+        className={cn(desktopLinkClass, toneClass(active), "flex items-center gap-1")}
+      >
+        {group.label}
+        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+        {active && <ActiveUnderline />}
+      </button>
+      {/* pt bridges the gap so the hover doesn't drop between button and panel */}
+      <div hidden={!open} className="absolute left-0 top-full z-50 pt-3">
+        <ul className="min-w-56 rounded-xl border border-border bg-white p-2 shadow-[0_12px_32px_rgba(17,20,24,0.12)]">
+          {group.items.map((item) => {
+            const itemActive = isActive(item.href, pathname);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={itemActive ? "page" : undefined}
+                  className={cn(
+                    "block rounded-lg px-3 py-2.5 text-[15px] font-bold transition-colors hover:bg-page hover:text-primary",
+                    itemActive ? "text-secondary" : "text-ink",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function MobileNavGroup({ group, pathname }: { group: NavGroup; pathname?: string }) {
+  return (
+    <div className="border-b border-border py-4">
+      <p className="font-display text-2xl font-bold uppercase text-ink">{group.label}</p>
+      <ul className="mt-2 flex flex-col">
+        {group.items.map((item) => {
+          const active = isActive(item.href, pathname);
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn("block py-2 pl-4 text-lg font-bold", active ? "text-secondary" : "text-ink hover:text-primary")}
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 function iconTone(transparent: boolean) {

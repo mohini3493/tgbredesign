@@ -16,43 +16,50 @@ export const siteConfig = {
 } as const;
 
 export type NavItem = { label: string; href: string };
+export type NavGroup = { label: string; items: NavItem[] };
 
-export const mainNav: NavItem[] = [
-  { label: "Routes", href: "/routes" },
-  { label: "Rides", href: "/rides" },
-  { label: "Clubs", href: "/clubs" },
-  { label: "Events", href: "/events" },
-  { label: "Garage", href: "/garage" },
-  { label: "Marketplace", href: "/marketplace" },
-  { label: "Cities", href: "/cities" },
-  { label: "Blog", href: "/blog" },
+/** Homepage variants, grouped under the "Home" dropdown in the header. */
+export const homeNav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Home with slider", href: "/home-with-slider" },
+  { label: "Home with video", href: "/home-with-video" },
 ];
 
+/** Built pages. Header shows the Home dropdown first, then these. */
+export const mainNav: (NavItem | NavGroup)[] = [
+  { label: "Home", items: homeNav },
+  { label: "About", href: "/about" },
+  { label: "Clubs", href: "/clubs" },
+  { label: "Rider", href: "/rider" },
+  { label: "Events", href: "/events" },
+  { label: "Trails", href: "/trails" },
+  { label: "Leaderboard", href: "/leaderboard" },
+  { label: "Partnership", href: "/partnership" },
+];
+
+export const isNavGroup = (item: NavItem | NavGroup): item is NavGroup => "items" in item;
+
 export const footerColumns: { title: string; links: NavItem[] }[] = [
+  {
+    title: "Home",
+    links: homeNav,
+  },
   {
     title: "Community",
     links: [
       { label: "Clubs", href: "/clubs" },
-      { label: "Riders", href: "/riders" },
-      { label: "Rides", href: "/rides" },
+      { label: "Find a club", href: "/search" },
+      { label: "Rider profile", href: "/rider" },
+      { label: "Leaderboard", href: "/leaderboard" },
+    ],
+  },
+  {
+    title: "Explore",
+    links: [
       { label: "Events", href: "/events" },
-    ],
-  },
-  {
-    title: "Discover",
-    links: [
-      { label: "Routes & Trips", href: "/routes" },
-      { label: "Cities", href: "/cities" },
-      { label: "Garage", href: "/garage" },
-      { label: "Blogs", href: "/blog" },
-    ],
-  },
-  {
-    title: "Marketplace",
-    links: [
-      { label: "Rentals", href: "/marketplace/rentals" },
-      { label: "Accessories", href: "/marketplace/accessories" },
-      { label: "Services", href: "/marketplace/services" },
+      { label: "Trails", href: "/trails" },
+      { label: "About us", href: "/about" },
+      { label: "Partnership", href: "/partnership" },
     ],
   },
 ];
