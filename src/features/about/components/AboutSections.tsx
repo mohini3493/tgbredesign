@@ -65,7 +65,17 @@ function Eyebrow({ children, className }: { children: ReactNode; className?: str
   );
 }
 
-function Heading({ id, children, light = false, className }: { id: string; children: ReactNode; light?: boolean; className?: string }) {
+function Heading({
+  id,
+  children,
+  light = false,
+  className,
+}: {
+  id: string;
+  children: ReactNode;
+  light?: boolean;
+  className?: string;
+}) {
   return (
     <h2
       id={id}
@@ -81,7 +91,15 @@ function Heading({ id, children, light = false, className }: { id: string; child
 }
 
 /** CTA that opens the app download popup until the target page exists. */
-function PromptButton({ href, children, variant }: { href: string; children: ReactNode; variant?: "outline-light" }) {
+function PromptButton({
+  href,
+  children,
+  variant,
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "outline-light";
+}) {
   return (
     <AppPromptZone className="mt-8 inline-flex">
       <ButtonLink href={href} size="lg" variant={variant}>
@@ -153,7 +171,12 @@ export function AboutMission() {
           {/* Brush-stroke cut-out */}
           <div
             className="relative aspect-[10/7] w-full max-w-[580px] xl:max-w-[480px] 2xl:max-w-[580px]"
-            style={{ maskImage: brushMask, WebkitMaskImage: brushMask, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}
+            style={{
+              maskImage: brushMask,
+              WebkitMaskImage: brushMask,
+              maskSize: "100% 100%",
+              WebkitMaskSize: "100% 100%",
+            }}
           >
             <SmartImage
               src={images.mission}
@@ -173,7 +196,14 @@ export function AboutMission() {
   );
 }
 
-const pillars: { title: string; text: string; icon: LucideIcon; tone: string; image: string; tags: string[] }[] = [
+const pillars: {
+  title: string;
+  text: string;
+  icon: LucideIcon;
+  tone: string;
+  image: string;
+  tags: string[];
+}[] = [
   {
     title: "Connect Riders",
     text: "Bring riders, clubs and like-minded people together across India.",
@@ -213,13 +243,24 @@ export function AboutPillars() {
           {pillars.map(({ title, text, icon: Icon, tone, image, tags }) => (
             <li
               key={title}
-              className="relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-card border border-white/10 bg-deep p-6"
+              className="rounded-card bg-deep relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden border border-white/10 p-6"
             >
-              <SmartImage src={image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="-z-20 object-cover" />
+              <SmartImage
+                src={image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="-z-20 object-cover"
+              />
               <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,26,34,0)_15%,rgba(15,26,34,0.75)_50%,#0f1a22_75%)]" />
 
               <div className="flex items-start gap-4">
-                <span className={cn("grid size-12 shrink-0 place-items-center rounded-full text-white", tone)}>
+                <span
+                  className={cn(
+                    "grid size-12 shrink-0 place-items-center rounded-full text-white",
+                    tone,
+                  )}
+                >
                   <Icon className="size-6" strokeWidth={1.75} aria-hidden />
                 </span>
                 <div>
@@ -229,7 +270,10 @@ export function AboutPillars() {
               </div>
               <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${title} topics`}>
                 {tags.map((tag) => (
-                  <li key={tag} className="rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white">
+                  <li
+                    key={tag}
+                    className="rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white"
+                  >
                     {tag}
                   </li>
                 ))}
@@ -253,13 +297,15 @@ const stats: { value: string; label: string; icon: LucideIcon }[] = [
 export function AboutStats() {
   return (
     <Container className="relative z-10 pt-12 md:pt-16">
-      <dl className="rounded-card border-border shadow-card grid grid-cols-2 gap-y-6 border bg-white px-4 py-6 sm:grid-cols-3 md:py-8 lg:grid-cols-5 lg:divide-x lg:divide-border">
+      <dl className="rounded-card border-border shadow-card lg:divide-border grid grid-cols-2 gap-y-6 border bg-white px-4 py-6 sm:grid-cols-3 md:py-8 lg:grid-cols-5 lg:divide-x">
         {stats.map(({ value, label, icon: Icon }) => (
           <div key={label} className="flex items-center gap-3 px-2 lg:justify-center lg:px-5">
             <Icon className="text-primary size-8 shrink-0" strokeWidth={1.5} aria-hidden />
             <div className="flex flex-col-reverse">
               <dt className="text-muted mt-1 text-xs font-medium">{label}</dt>
-              <dd className="font-display text-ink text-3xl leading-none font-bold md:text-4xl">{value}</dd>
+              <dd className="font-display text-ink text-3xl leading-none font-bold md:text-4xl">
+                {value}
+              </dd>
             </div>
           </div>
         ))}
@@ -284,7 +330,9 @@ export function AboutStory() {
             community has now grown into a nationwide ecosystem — powered by thousands of riders,
             clubs, organisers, brands and partners who believe in the same idea:
           </p>
-          <p className="text-ink mt-5 font-medium">Better riders. Better roads. A better tomorrow.</p>
+          <p className="text-ink mt-5 font-medium">
+            Better riders. Better roads. A better tomorrow.
+          </p>
         </div>
 
         {/* Mosaic: wide + narrow on top, narrow + wide below */}
@@ -295,8 +343,20 @@ export function AboutStory() {
             { src: c, span: "col-span-2", alt: "Riders parked beside a mountain river" },
             { src: d, span: "col-span-3", alt: "Two riders on a winding country road" },
           ].map((img) => (
-            <div key={img.src} className={cn("relative h-[120px] overflow-hidden rounded-[12px] sm:h-[180px] lg:h-[200px]", img.span)}>
-              <SmartImage src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 30vw, 60vw" className="object-cover" />
+            <div
+              key={img.src}
+              className={cn(
+                "relative h-[120px] overflow-hidden rounded-[12px] sm:h-[180px] lg:h-[200px]",
+                img.span,
+              )}
+            >
+              <SmartImage
+                src={img.src}
+                alt={img.alt}
+                fill
+                sizes="(min-width: 1024px) 30vw, 60vw"
+                className="object-cover"
+              />
             </div>
           ))}
         </div>
@@ -306,10 +366,26 @@ export function AboutStory() {
 }
 
 const offerings: { title: string; text: string; icon: LucideIcon }[] = [
-  { title: "Clubs & Community", text: "Discover and join clubs, meet riders and grow together.", icon: UsersRound },
-  { title: "Rides & Trails", text: "Explore handpicked routes, track rides and relive the memories.", icon: MapPin },
-  { title: "Events & Activations", text: "Find rides, track days, festivals and brand events.", icon: CalendarDays },
-  { title: "Digital Garage", text: "Manage your bikes, gear, ride history and more.", icon: Warehouse },
+  {
+    title: "Clubs & Community",
+    text: "Discover and join clubs, meet riders and grow together.",
+    icon: UsersRound,
+  },
+  {
+    title: "Rides & Trails",
+    text: "Explore handpicked routes, track rides and relive the memories.",
+    icon: MapPin,
+  },
+  {
+    title: "Events & Activations",
+    text: "Find rides, track days, festivals and brand events.",
+    icon: CalendarDays,
+  },
+  {
+    title: "Digital Garage",
+    text: "Manage your bikes, gear, ride history and more.",
+    icon: Warehouse,
+  },
 ];
 
 export function AboutWhatWeDo() {
@@ -355,8 +431,8 @@ export function AboutApp() {
           <Eyebrow>The Good Biker app</Eyebrow>
           <Heading id="companion-title">Your riding companion.</Heading>
           <p className="mt-5 max-w-[480px] text-base leading-relaxed">
-            Track your rides, discover routes, join clubs, find events, manage your bikes and be part
-            of a growing community. Available now on Android and iOS.
+            Track your rides, discover routes, join clubs, find events, manage your bikes and be
+            part of a growing community. Available now on Android and iOS.
           </p>
           <StoreBadges className="mt-8" />
         </div>
@@ -385,7 +461,13 @@ export function AboutApp() {
 export function AboutBrands() {
   return (
     <section aria-labelledby="brands-title" className="bg-deep relative isolate overflow-hidden">
-      <SmartImage src={images.brands} alt="" fill sizes="100vw" className="-z-20 object-cover object-[50%_45%]" />
+      <SmartImage
+        src={images.brands}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-[50%_45%]"
+      />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,26,34,0.95)_0%,rgba(15,26,34,0.82)_40%,rgba(15,26,34,0.3)_75%,rgba(15,26,34,0.15)_100%)]" />
 
       <Container className="py-16 md:py-20">
@@ -405,8 +487,17 @@ export function AboutBrands() {
 
 export function AboutJourney() {
   return (
-    <section aria-labelledby="journey-title" className="bg-deep relative isolate overflow-hidden border-t border-white/10">
-      <SmartImage src={images.journey} alt="" fill sizes="100vw" className="-z-20 object-cover object-[50%_40%]" />
+    <section
+      aria-labelledby="journey-title"
+      className="bg-deep relative isolate overflow-hidden border-t border-white/10"
+    >
+      <SmartImage
+        src={images.journey}
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-[50%_40%]"
+      />
       <div className="bg-deep/75 absolute inset-0 -z-10" />
 
       <Container className="flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center md:py-14">

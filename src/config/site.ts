@@ -25,14 +25,27 @@ export const homeNav: NavItem[] = [
   { label: "Home with video", href: "/home-with-video" },
 ];
 
+/** About pages, grouped under the "About" dropdown in the header. */
+export const aboutNav: NavItem[] = [
+  { label: "About Us", href: "/about-us" },
+  { label: "About TGB", href: "/about" },
+];
+
+/** Garage pages, grouped under the "Garage" dropdown in the header. */
+export const garageNav: NavItem[] = [
+  { label: "Bike Garage", href: "/garage" },
+  { label: "Digital Garage", href: "/digital-garage" },
+];
+
 /** Built pages. Header shows the Home dropdown first, then these. */
 export const mainNav: (NavItem | NavGroup)[] = [
   { label: "Home", items: homeNav },
-  { label: "About", href: "/about" },
+  { label: "About", items: aboutNav },
   { label: "Clubs", href: "/clubs" },
   { label: "Rider", href: "/rider" },
   { label: "Events", href: "/events" },
   { label: "Trails", href: "/trails" },
+  { label: "Garage", items: garageNav },
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Partnership", href: "/partnership" },
 ];
@@ -58,7 +71,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Events", href: "/events" },
       { label: "Trails", href: "/trails" },
-      { label: "About us", href: "/about" },
+      ...garageNav,
+      ...aboutNav,
       { label: "Partnership", href: "/partnership" },
     ],
   },
@@ -149,12 +163,36 @@ export type HeroSlide = { src: string; alt: string; position: string };
 
 /** Crossfading hero backgrounds for the "Home with slider" page. `position` is the CSS object-position. */
 export const heroSlides: HeroSlide[] = [
-  { src: "/images/hero/slide-1.webp", alt: "Rider leaning into a straight on a race track", position: "55% 60%" },
-  { src: "/images/hero/slide-2.webp", alt: "Group of touring motorcycles climbing a mountain highway", position: "60% 70%" },
-  { src: "/images/hero/slide-3.webp", alt: "Motorcycle club riding together through a city street", position: "70% 60%" },
-  { src: "/images/hero/slide-4.webp", alt: "Dirt bikes racing along the beach", position: "60% 70%" },
-  { src: "/images/hero/slide-5.webp", alt: "Adventure riders on a gravel road below snow-capped peaks", position: "60% 75%" },
-  { src: "/images/hero/slide-6.webp", alt: "Riders in a line on a canyon road in Ladakh", position: "60% 45%" },
+  {
+    src: "/images/hero/slide-1.webp",
+    alt: "Rider leaning into a straight on a race track",
+    position: "55% 60%",
+  },
+  {
+    src: "/images/hero/slide-2.webp",
+    alt: "Group of touring motorcycles climbing a mountain highway",
+    position: "60% 70%",
+  },
+  {
+    src: "/images/hero/slide-3.webp",
+    alt: "Motorcycle club riding together through a city street",
+    position: "70% 60%",
+  },
+  {
+    src: "/images/hero/slide-4.webp",
+    alt: "Dirt bikes racing along the beach",
+    position: "60% 70%",
+  },
+  {
+    src: "/images/hero/slide-5.webp",
+    alt: "Adventure riders on a gravel road below snow-capped peaks",
+    position: "60% 75%",
+  },
+  {
+    src: "/images/hero/slide-6.webp",
+    alt: "Riders in a line on a canyon road in Ladakh",
+    position: "60% 45%",
+  },
 ];
 
 /** Backdrop for the "Take the ride with you" app banner (black & white group ride) */
