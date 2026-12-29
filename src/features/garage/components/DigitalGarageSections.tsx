@@ -13,10 +13,9 @@ import {
   TriangleAlert,
   Warehouse,
   Wrench,
-  type LucideIcon,
 } from "lucide-react";
-import type { ComponentType, ReactNode, SVGProps } from "react";
 import { Container } from "@/components/layout/Container";
+import { FeatureEyebrow, featureHeadline } from "@/components/shared/FeatureEyebrow";
 import { MotorcycleIcon } from "@/components/shared/MotorcycleIcon";
 import { SmartImage } from "@/components/shared/SmartImage";
 import { StoreBadges } from "@/components/shared/StoreBadges";
@@ -32,35 +31,6 @@ import {
   lastService,
   renewals,
 } from "../digital-garage-page";
-
-type IconType = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
-
-/** Orange icon | blue label, the eyebrow used on every section. */
-function Eyebrow({
-  icon: Icon,
-  children,
-  className,
-  as: Tag = "p",
-  id,
-}: {
-  icon: IconType;
-  children: ReactNode;
-  className?: string;
-  as?: "p" | "h2";
-  id?: string;
-}) {
-  return (
-    <Tag id={id} className={cn("flex items-center gap-3.5", className)}>
-      <Icon className="text-primary size-9 shrink-0" strokeWidth={1.8} aria-hidden />
-      <span className="h-7 w-px bg-current opacity-40" aria-hidden />
-      <span className="font-display text-secondary text-2xl leading-none font-bold uppercase md:text-[28px]">
-        {children}
-      </span>
-    </Tag>
-  );
-}
-
-const headline = "text-[34px] leading-[1.02] font-extrabold tracking-tight md:text-[44px]";
 
 /* ---------- Hero ---------- */
 
@@ -131,9 +101,9 @@ export function DigitalGarageHero() {
               <li aria-current="page">Digital Garage</li>
             </ol>
           </nav>
-          <Eyebrow icon={Warehouse} className="mt-4 text-white">
+          <FeatureEyebrow icon={Warehouse} className="mt-4 text-white">
             Digital Motorcycle Garage
-          </Eyebrow>
+          </FeatureEyebrow>
           <h1
             id="dg-title"
             className="font-display mt-3 text-6xl leading-[0.9] font-extrabold text-white uppercase md:text-7xl lg:text-[76px]"
@@ -166,8 +136,8 @@ export function DigitalGarageService() {
     <section aria-labelledby="service-title" className="bg-white py-10 md:py-12">
       <Container className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)]">
         <div>
-          <Eyebrow icon={Wrench}>Service history</Eyebrow>
-          <h2 id="service-title" className={cn(headline, "mt-5")}>
+          <FeatureEyebrow icon={Wrench}>Service history</FeatureEyebrow>
+          <h2 id="service-title" className={cn(featureHeadline, "mt-5")}>
             When was my
             <br />
             last service?
@@ -251,10 +221,10 @@ export function DigitalGarageRenewals() {
         </div>
 
         <div className="order-1 lg:order-2">
-          <Eyebrow icon={Bell} className="text-white">
+          <FeatureEyebrow icon={Bell} className="text-white">
             Renewal alerts
-          </Eyebrow>
-          <h2 id="renewals-title" className={cn(headline, "mt-4 text-white")}>
+          </FeatureEyebrow>
+          <h2 id="renewals-title" className={cn(featureHeadline, "mt-4 text-white")}>
             What&apos;s due next?
           </h2>
           <p className="mt-3 max-w-[460px] text-xl leading-snug text-white/95">
@@ -291,8 +261,8 @@ export function DigitalGarageBikes() {
     <section aria-labelledby="bikes-title" className="bg-white py-6 md:py-5">
       <Container className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)]">
         <div>
-          <Eyebrow icon={MotorcycleIcon}>Multiple bikes</Eyebrow>
-          <h2 id="bikes-title" className={cn(headline, "mt-5")}>
+          <FeatureEyebrow icon={MotorcycleIcon}>Multiple bikes</FeatureEyebrow>
+          <h2 id="bikes-title" className={cn(featureHeadline, "mt-5")}>
             Which bike needs
             <br />
             attention?
@@ -371,15 +341,16 @@ export function DigitalGarageFuelStrip() {
 
 /* ---------- FAQ ---------- */
 
-export function DigitalGarageFaq() {
+/** "Riders ask" accordion; other app feature pages pass their own questions. */
+export function DigitalGarageFaq({ faqs = garageFaqs }: { faqs?: { q: string; a: string }[] }) {
   return (
     <section aria-labelledby="faq-title" className="bg-[#eef3fb] py-6 md:py-5">
       <Container className="grid gap-5 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.6fr)]">
-        <Eyebrow as="h2" id="faq-title" icon={MessageCircleQuestionMark}>
+        <FeatureEyebrow as="h2" id="faq-title" icon={MessageCircleQuestionMark}>
           Riders ask
-        </Eyebrow>
+        </FeatureEyebrow>
         <div className="space-y-2">
-          {garageFaqs.map((f) => (
+          {faqs.map((f) => (
             <details
               key={f.q}
               className="group border-border rounded-[6px] border bg-white open:shadow-[0_4px_14px_rgba(17,20,24,0.06)]"

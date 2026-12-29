@@ -31,10 +31,11 @@ export const aboutNav: NavItem[] = [
   { label: "About TGB", href: "/about" },
 ];
 
-/** Garage pages, grouped under the "Garage" dropdown in the header. */
-export const garageNav: NavItem[] = [
-  { label: "Bike Garage", href: "/garage" },
+/** App feature pages, grouped under the "App" dropdown in the header. */
+export const appNav: NavItem[] = [
   { label: "Digital Garage", href: "/digital-garage" },
+  { label: "Expense Manager", href: "/expense-manager" },
+  { label: "Group Ride Tracking", href: "/group-ride-tracking" },
 ];
 
 /** Built pages. Header shows the Home dropdown first, then these. */
@@ -45,7 +46,8 @@ export const mainNav: (NavItem | NavGroup)[] = [
   { label: "Rider", href: "/rider" },
   { label: "Events", href: "/events" },
   { label: "Trails", href: "/trails" },
-  { label: "Garage", items: garageNav },
+  { label: "Garage", href: "/garage" },
+  { label: "App", items: appNav },
   { label: "Leaderboard", href: "/leaderboard" },
   { label: "Partnership", href: "/partnership" },
 ];
@@ -71,7 +73,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Events", href: "/events" },
       { label: "Trails", href: "/trails" },
-      ...garageNav,
+      { label: "Bike Garage", href: "/garage" },
+      ...appNav,
       ...aboutNav,
       { label: "Partnership", href: "/partnership" },
     ],
