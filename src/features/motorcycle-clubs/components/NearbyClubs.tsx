@@ -48,12 +48,12 @@ export function NearbyClubs() {
                   className="object-cover"
                 />
               </span>
-              <span className="flex items-center gap-2 px-3">
+              <span className="flex items-center gap-2 px-2.5 sm:px-3">
                 <span className="flex-1">
-                  <span className="font-display text-ink block text-2xl leading-tight font-bold">
+                  <span className="font-display text-ink block text-xl leading-tight font-bold sm:text-2xl">
                     {c.name}
                   </span>
-                  <span className="text-ink flex items-center gap-2 text-base">
+                  <span className="text-ink flex items-center gap-1.5 text-sm sm:gap-2 sm:text-base">
                     <Route className="size-4" aria-hidden /> {c.style}
                   </span>
                 </span>

@@ -176,23 +176,23 @@ export function RideTrackerReplay() {
               sizes="(min-width: 1024px) 58vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-x-0 top-0 flex items-center gap-3 bg-[linear-gradient(180deg,rgba(11,16,20,0.55),rgba(11,16,20,0))] px-3 pt-2.5 pb-6">
+            <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-[linear-gradient(180deg,rgba(11,16,20,0.55),rgba(11,16,20,0))] px-3 pt-2.5 pb-6">
               <span
-                className="grid size-9 place-items-center rounded-full bg-[#0b1a33] text-white"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-[#0b1a33] text-white sm:size-9"
                 aria-hidden
               >
-                <ArrowLeft className="size-5" />
+                <ArrowLeft className="size-4 sm:size-5" />
               </span>
-              <span className="font-display text-2xl font-semibold text-white drop-shadow">
+              <span className="font-display text-lg font-semibold whitespace-nowrap text-white drop-shadow sm:text-2xl">
                 {name}
               </span>
-              <span className="font-display text-ink ml-auto flex items-center gap-3 rounded-[8px] bg-white px-3 py-1 text-xl font-bold">
+              <span className="font-display text-ink ml-auto flex items-center gap-2 rounded-[8px] bg-white px-2 py-1 text-base font-bold whitespace-nowrap sm:gap-3 sm:px-3 sm:text-xl">
                 <span className="flex items-center gap-1.5">
-                  <Route className="size-5" aria-hidden /> {distanceKm} km
+                  <Route className="size-4 sm:size-5" aria-hidden /> {distanceKm} km
                 </span>
                 <span className="h-5 w-px bg-[#cfd6de]" aria-hidden />
                 <span className="flex items-center gap-1.5">
-                  <Timer className="size-5" aria-hidden /> {time}
+                  <Timer className="size-4 sm:size-5" aria-hidden /> {time}
                 </span>
               </span>
             </div>

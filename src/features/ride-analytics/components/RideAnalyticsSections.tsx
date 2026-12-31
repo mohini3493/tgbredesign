@@ -227,11 +227,18 @@ export function RideAnalyticsSummary() {
           </h3>
           <dl className="grid grid-cols-3 divide-x divide-[#dfe4ea] px-2 pb-2">
             {stats.map(({ icon: Icon, value, label }) => (
-              <div key={label} className="flex items-center gap-3 px-3 first:pl-0">
-                <Icon className="text-ink size-7 shrink-0" strokeWidth={1.8} aria-hidden />
+              <div
+                key={label}
+                className="flex flex-col items-center gap-1 px-1.5 text-center sm:flex-row sm:gap-3 sm:px-3 sm:text-left sm:first:pl-0"
+              >
+                <Icon
+                  className="text-ink size-6 shrink-0 sm:size-7"
+                  strokeWidth={1.8}
+                  aria-hidden
+                />
                 <div className="flex flex-col-reverse">
-                  <dt className="text-ink text-[15px]">{label}</dt>
-                  <dd className="font-display text-ink text-[26px] leading-tight font-bold">
+                  <dt className="text-ink text-sm sm:text-[15px]">{label}</dt>
+                  <dd className="font-display text-ink text-[22px] leading-tight font-bold whitespace-nowrap sm:text-[26px]">
                     {value}
                   </dd>
                 </div>

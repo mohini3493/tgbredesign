@@ -89,7 +89,7 @@ function FeatureRow({
     <section aria-labelledby={id} className={cn(toneBg[tone], "py-6 md:py-4")}>
       <Container
         className={cn(
-          "grid items-center gap-8 md:gap-12",
+          "grid grid-cols-[minmax(0,1fr)] items-center gap-8 md:gap-12",
           mediaFirst
             ? "md:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]"
             : "md:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]",
@@ -217,7 +217,7 @@ export function AppClubs() {
       text="Discover local clubs and their upcoming rides."
       link={{ href: "/motorcycle-clubs", label: "Find a club" }}
       media={
-        <article className="overflow-hidden rounded-[10px] border border-[#d5dae0] bg-white shadow-[0_6px_20px_rgba(17,20,24,0.08)]">
+        <article className="@container overflow-hidden rounded-[10px] border border-[#d5dae0] bg-white shadow-[0_6px_20px_rgba(17,20,24,0.08)]">
           <div className="relative aspect-[497/170]">
             <SmartImage
               src={appImages.clubs}
@@ -227,8 +227,8 @@ export function AppClubs() {
               className="object-cover"
             />
           </div>
-          <div className="flex items-center gap-4 px-5 py-3">
-            <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#1f2328]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 @md:flex-nowrap @md:px-5">
+            <span className="relative size-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#1f2328] @md:size-14">
               <SmartImage
                 src={appImages.clubAvatar}
                 alt=""
@@ -237,9 +237,9 @@ export function AppClubs() {
                 className="scale-110 object-cover"
               />
             </span>
-            <span className="h-9 w-px bg-[#c9d0d8]" aria-hidden />
+            <span className="hidden h-9 w-px bg-[#c9d0d8] @md:block" aria-hidden />
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-ink text-2xl leading-tight font-bold uppercase">
+              <h3 className="font-display text-ink text-xl leading-tight font-bold uppercase @md:text-2xl">
                 {featuredClub.name}
               </h3>
               <p className="text-ink flex items-center gap-1.5 text-sm">
@@ -248,7 +248,7 @@ export function AppClubs() {
             </div>
             <ButtonLink
               href="/motorcycle-clubs"
-              className="font-display text-primary hover:bg-primary h-10 shrink-0 rounded-[6px] border-2 border-current bg-white px-3.5 text-lg uppercase shadow-none hover:border-transparent hover:text-white"
+              className="font-display text-primary hover:bg-primary max-@md:w-full h-10 shrink-0 rounded-[6px] border-2 border-current bg-white px-3.5 text-lg uppercase shadow-none hover:border-transparent hover:text-white"
             >
               Join club
             </ButtonLink>
@@ -282,11 +282,11 @@ export function AppRidePlanner() {
           alt="Clouds below the Nandi Hills summit at sunrise"
           aspect="476 / 239"
         >
-          <dl className="absolute inset-x-[2.6%] bottom-[3.5%] flex h-[23%] items-center rounded-[1.4cqw] bg-white px-[3cqw] shadow-[0_4px_14px_rgba(17,20,24,0.15)]">
+          <dl className="absolute inset-x-[2.6%] bottom-[3.5%] flex min-h-[23%] items-center rounded-[1.4cqw] bg-white px-[3cqw] py-1.5 shadow-[0_4px_14px_rgba(17,20,24,0.15)]">
             <div className="flex flex-1 items-center gap-[1.6cqw]">
               <MapPin className="text-ink size-[4.4cqw] shrink-0" aria-hidden />
               <dt className="sr-only">Ride</dt>
-              <dd className="font-display text-ink text-[4cqw] font-bold whitespace-nowrap uppercase">
+              <dd className="font-display text-ink text-[max(12px,4cqw)] font-bold whitespace-nowrap uppercase">
                 {plannedRide.name}
               </dd>
             </div>
@@ -297,8 +297,8 @@ export function AppRidePlanner() {
               >
                 <Icon className="text-ink size-[4.4cqw] shrink-0" aria-hidden />
                 <div className="font-display text-ink flex flex-col-reverse leading-none font-bold uppercase">
-                  <dd className="text-[3.5cqw]">{value}</dd>
-                  <dt className="text-[2.4cqw]">{label}</dt>
+                  <dd className="text-[max(12px,3.5cqw)]">{value}</dd>
+                  <dt className="text-[max(9px,2.6cqw)]">{label}</dt>
                 </div>
               </div>
             ))}

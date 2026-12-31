@@ -51,10 +51,10 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         !transparent && (scrolled ? "border-border shadow-[0_4px_20px_rgba(17,20,24,0.06)]" : "border-transparent"),
       )}
     >
-      <Container className="flex h-[88px] items-center gap-6">
+      <Container className="flex h-[88px] items-center gap-4 2xl:gap-6">
         <Logo priority />
 
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center xl:flex 2xl:gap-1">
           {/* usePathname is request data: stream the active state, prerender plain links */}
           <Suspense fallback={<NavLinks variant="desktop" />}>
             <ActiveNavLinks variant="desktop" />
@@ -87,7 +87,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
             rel="noopener noreferrer"
             size="sm"
             className={cn(
-              "ml-2 hidden md:inline-flex",
+              "ml-1 hidden md:inline-flex 2xl:ml-2",
               transparent && "rounded-full shadow-[0_4px_18px_rgba(0,0,0,0.25)]",
             )}
           >
@@ -160,12 +160,12 @@ const isActive = (href: string, pathname?: string) =>
   !!pathname && (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
 const desktopLinkClass =
-  "relative rounded-lg px-3 py-2 text-[15px] font-bold transition-colors hover:text-primary group-data-[transparent]/header:[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]";
+  "relative rounded-lg px-2 py-2 text-[14px] font-bold whitespace-nowrap transition-colors 2xl:px-3 2xl:text-[15px] hover:text-primary group-data-[transparent]/header:[text-shadow:0_1px_10px_rgba(0,0,0,0.55)]";
 const toneClass = (active: boolean) =>
   active ? "text-secondary" : "text-ink group-data-[transparent]/header:text-white group-data-[transparent]/header:hover:text-primary";
 
 function ActiveUnderline() {
-  return <span className="absolute inset-x-3 -bottom-[26px] h-0.5 rounded-full bg-secondary" />;
+  return <span className="absolute inset-x-2 -bottom-[26px] 2xl:inset-x-3 h-0.5 rounded-full bg-secondary" />;
 }
 
 function NavLinks({ variant, pathname }: NavLinksProps) {

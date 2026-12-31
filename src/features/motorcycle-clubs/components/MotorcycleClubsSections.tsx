@@ -257,14 +257,17 @@ export function MotorcycleClubsUpcoming() {
           <h3 className="font-display text-ink mt-2 px-1 text-[26px] leading-tight font-bold">
             {title}
           </h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-y-3 px-1 pb-1">
-            <dl className="flex flex-1 flex-wrap items-center gap-y-2 divide-x divide-[#c9d0d8]">
+          <div className="mt-1.5 flex flex-col gap-3 px-1 pb-1 sm:flex-row sm:items-center">
+            <dl className="grid flex-1 grid-cols-3 items-center divide-x divide-[#c9d0d8] sm:flex">
               {facts.map(({ icon: Icon, label, value }) => (
-                <div key={label ?? value} className="flex items-center gap-2 px-3 first:pl-0">
-                  <Icon className="text-ink size-5 shrink-0" aria-hidden />
+                <div
+                  key={label ?? value}
+                  className="flex items-center gap-1.5 px-2 first:pl-0 sm:gap-2 sm:px-3"
+                >
+                  <Icon className="text-ink size-4 shrink-0 sm:size-5" aria-hidden />
                   <div className="flex flex-col-reverse leading-tight">
-                    <dd className="text-ink text-lg">{value}</dd>
-                    <dt className={cn("text-ink text-sm", !label && "sr-only")}>
+                    <dd className="text-ink text-base whitespace-nowrap sm:text-lg">{value}</dd>
+                    <dt className={cn("text-ink text-xs sm:text-sm", !label && "sr-only")}>
                       {label ?? "Location"}
                     </dt>
                   </div>
@@ -273,7 +276,7 @@ export function MotorcycleClubsUpcoming() {
             </dl>
             <ButtonLink
               href="/events"
-              className="bg-primary hover:bg-primary-hover font-display h-9 rounded-[6px] px-4 text-xl"
+              className="bg-primary hover:bg-primary-hover font-display h-9 rounded-[6px] px-4 text-xl max-sm:w-full"
             >
               Join Ride
             </ButtonLink>

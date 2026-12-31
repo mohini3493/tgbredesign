@@ -39,13 +39,15 @@ export function MyRidesCard({ rides }: { rides: PastRide[] }) {
       </div>
       <ul className="divide-border mt-3 divide-y" aria-live="polite">
         {visible.map((r) => (
-          <li key={r.id} className="flex items-center gap-4 py-2.5">
-            <div className="relative aspect-[187/73] w-[40%] max-w-[190px] shrink-0 overflow-hidden rounded-[6px]">
+          <li key={r.id} className="flex items-center gap-3 py-2.5 sm:gap-4">
+            <div className="relative aspect-[187/73] w-[32%] max-w-[190px] shrink-0 overflow-hidden rounded-[6px] sm:w-[40%]">
               <SmartImage src={r.image} alt="" fill sizes="190px" className="object-cover" />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-ink text-2xl leading-tight font-bold">{r.name}</h3>
-              <p className="text-ink mt-1 flex flex-wrap items-center gap-x-3 text-lg">
+              <h3 className="font-display text-ink text-xl leading-tight font-bold sm:text-2xl">
+                {r.name}
+              </h3>
+              <p className="text-ink mt-1 flex flex-wrap items-center gap-x-3 text-base sm:text-lg">
                 <span className="flex items-center gap-1.5">
                   <Route className="size-5" aria-hidden /> {r.distanceKm} km
                 </span>
