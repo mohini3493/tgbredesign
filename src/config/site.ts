@@ -29,13 +29,20 @@ export const homeNav: NavItem[] = [
 export const aboutNav: NavItem[] = [
   { label: "About Us", href: "/about-us" },
   { label: "About TGB", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contributors", href: "/contributors" },
 ];
 
 /** App feature pages, grouped under the "App" dropdown in the header. */
 export const appNav: NavItem[] = [
+  { label: "App Overview", href: "/app" },
   { label: "Digital Garage", href: "/digital-garage" },
   { label: "Expense Manager", href: "/expense-manager" },
   { label: "Group Ride Tracking", href: "/group-ride-tracking" },
+  { label: "Ride Tracker", href: "/ride-tracker" },
+  { label: "Ride Analytics", href: "/ride-analytics" },
+  { label: "Mileage Calculator", href: "/mileage-calculator" },
+  { label: "Motorcycle Clubs", href: "/motorcycle-clubs" },
 ];
 
 /** Built pages. Header shows the Home dropdown first, then these. */
@@ -46,6 +53,7 @@ export const mainNav: (NavItem | NavGroup)[] = [
   { label: "Rider", href: "/rider" },
   { label: "Events", href: "/events" },
   { label: "Trails", href: "/trails" },
+  { label: "Cities", href: "/cities" },
   { label: "Garage", href: "/garage" },
   { label: "App", items: appNav },
   { label: "Leaderboard", href: "/leaderboard" },
@@ -73,6 +81,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { label: "Events", href: "/events" },
       { label: "Trails", href: "/trails" },
+      { label: "Cities", href: "/cities" },
       { label: "Bike Garage", href: "/garage" },
       ...appNav,
       ...aboutNav,

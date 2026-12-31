@@ -228,7 +228,7 @@ export function AboutUsCommunity() {
             From city leaders and club admins to creators and everyday riders, the people who
             contribute help TGB grow.
           </p>
-          <ArrowLink href="/leaderboard" className="mt-2 text-lg">
+          <ArrowLink href="/contributors" className="mt-2 text-lg">
             Meet our community contributors
           </ArrowLink>
         </div>

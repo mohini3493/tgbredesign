@@ -101,7 +101,7 @@ export function ExpenseHero() {
             </li>
             <li aria-hidden>&gt;</li>
             <li>
-              <Link href="/download" className="hover:text-primary transition-colors">
+              <Link href="/app" className="hover:text-primary transition-colors">
                 App
               </Link>
             </li>
